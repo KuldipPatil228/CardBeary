@@ -60,6 +60,47 @@ spring:
     ansi:
       enabled: always
 
+
+  # ============================================
+# SPRING BOOT ACTUATOR CONFIGURATION
+# ============================================
+
+management:
+  endpoints:
+    web:
+      # Expose all Actuator endpoints over HTTP
+      # You can also use a comma-separated list like: "health,info,metrics"
+      exposure:
+        include: "*"
+
+      # Base URL path for all actuator endpoints
+      # e.g., /actuator/health, /actuator/metrics
+      base-path: /actuator
+
+  endpoint:
+    health:
+      # Show complete health information (not just "UP" or "DOWN")
+      # Options: "never", "when_authorized", "always"
+      show-details: always
+
+  # ============================================
+  # NOTES:
+  # 1. Access endpoints like:
+  #    - http://localhost:8080/actuator
+  #    - http://localhost:8080/actuator/health
+  #    - http://localhost:8080/actuator/metrics
+  #
+  # 2. For security, it's recommended to limit access to ADMIN users only
+  #    using your SecurityConfig:
+  #    .requestMatchers("/actuator/**").hasRole("ADMIN")
+  #
+  # 3. You can integrate with monitoring tools (Prometheus, Grafana, etc.)
+  #    by adding the appropriate Micrometer dependency.
+  # ============================================
+
+
+
+
   #file Upload Config
 #  servlet:
 #    multipart:
