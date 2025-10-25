@@ -1,13 +1,12 @@
 package com.example.springSecurityWithSwaggerImplimentation.dto.requestDto;
 
-import com.example.springSecurityWithSwaggerImplimentation.entity.Role;
+import com.example.springSecurityWithSwaggerImplimentation.Enums.Role;
 import jakarta.validation.constraints.NotBlank;
-
 
 
 public record LoginRequest(
         @NotBlank(message = "Username must not be empty")
-         String username,
+        String username,
 
         @NotBlank(message = "Password must not be empty")
         String password,

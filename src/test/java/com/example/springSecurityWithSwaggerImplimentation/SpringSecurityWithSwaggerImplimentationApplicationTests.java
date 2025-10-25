@@ -7,7 +7,7 @@ import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
 @ActiveProfiles("test")
-class SpringSecurityWithOAuthImplementationTests {
+class CartBerry {
 
 	@Test
 	void contextLoads() {

@@ -1,9 +1,6 @@
-package com.example.springSecurityWithSwaggerImplimentation.serviceImpl;
-
-import com.example.springSecurityWithSwaggerImplimentation.entity.User;
+package com.example.springSecurityWithSwaggerImplimentation.service.serviceImpl;
 import com.example.springSecurityWithSwaggerImplimentation.repo.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

@@ -1,5 +1,6 @@
 package com.example.springSecurityWithSwaggerImplimentation.entity;
 
+import com.example.springSecurityWithSwaggerImplimentation.Enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,6 +22,9 @@ public class User {
 
     @Column(nullable = false)
     private String password;
+
+    @Column(nullable = false, unique = true)
+    private String email;
 
     @Enumerated(EnumType.STRING)   // Store enum as string (USER / ADMIN)
     @Column(nullable = false)

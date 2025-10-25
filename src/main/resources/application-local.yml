@@ -6,7 +6,7 @@ spring:
     driver-class-name: org.h2.Driver
     username: sa
     password:
-  h2: 
+  h2:
     console:
       enabled: true
       path: /h2-console
@@ -34,6 +34,20 @@ spring:
           google:
             issuer-uri: https://accounts.google.com
 
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: kuldippatil228@gmail.com
+    password: hghlnzfstvomjtaz
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
   jwt:
     secret: ${SECRET_KEY}
     expiration: 3600000 # 1 hour
@@ -45,3 +59,12 @@ spring:
   output:
     ansi:
       enabled: always
+
+  #file Upload Config
+#  servlet:
+#    multipart:
+#      max:
+#        file:
+#          size: 10MB
+#      request:
+#        size: 10MB

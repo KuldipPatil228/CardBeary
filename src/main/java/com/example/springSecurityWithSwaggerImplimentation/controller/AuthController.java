@@ -1,11 +1,13 @@
 package com.example.springSecurityWithSwaggerImplimentation.controller;
 
+import com.example.springSecurityWithSwaggerImplimentation.Enums.Role;
 import com.example.springSecurityWithSwaggerImplimentation.entity.*;
 import com.example.springSecurityWithSwaggerImplimentation.repo.UserRepository;
 import com.example.springSecurityWithSwaggerImplimentation.dto.requestDto.LoginRequest;
 import com.example.springSecurityWithSwaggerImplimentation.util.JwtUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.*;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,7 +25,7 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;// Now injected from EncoderConfig
-
+    private final ApplicationEventPublisher publisher;
 
     // ===== REGISTER USER =====
     @PostMapping("/register")
@@ -42,6 +44,9 @@ public class AuthController {
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);
+
+        //send mail when user register
+        publisher.publishEvent(user);
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body("User registered successfully");

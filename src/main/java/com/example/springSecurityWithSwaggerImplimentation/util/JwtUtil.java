@@ -1,6 +1,6 @@
 package com.example.springSecurityWithSwaggerImplimentation.util;
 
-import com.example.springSecurityWithSwaggerImplimentation.entity.Role;
+import com.example.springSecurityWithSwaggerImplimentation.Enums.Role;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
